@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+  <title>Mail Filters</title>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") ("your application" OR "your candidacy" OR "applying for" OR "applying to" OR "for applying" OR "you applied" OR "your interest in" OR "for the position" OR "for the role" OR "hiring process" OR "recruitment process") -newsletter -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Rejected"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='from:(hackerrank.com OR codility.com OR testgorilla.com OR codesignal.com OR coderbyte.com OR hirevue.com OR devskiller.com OR testdome.com OR alooba.com OR canditech.io OR hackerearth.com OR mettl.com OR karat.com OR qualified.io) -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Assessment"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='subject:("coding challenge" OR assessment OR "technical test" OR "coding test" OR "take-home" OR "home assignment" OR hackerrank OR codility) ("your application" OR "your candidacy" OR "applying for" OR "applying to" OR "for applying" OR "you applied" OR "your interest in" OR "for the position" OR "for the role" OR "hiring process" OR "recruitment process") -(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") -from:(jobalerts-noreply@linkedin.com OR indeed.com OR glassdoor.com OR wellfound.com OR angel.co OR bestjobs.eu OR ejobs.ro OR hipo.ro OR himalayas.app OR remotive.com OR remoteok.com OR weworkremotely.com OR workingnomads.com OR jobicy.com OR otta.com OR welcometothejungle.com OR arc.dev OR builtin.com OR stepstone.com OR jooble.org OR talent.com OR adzuna.com OR xing.com OR dice.com OR ziprecruiter.com OR jobgether.com OR remote.co OR flexjobs.com) -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Assessment"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='subject:(interview OR "next steps" OR "schedule a call" OR "book a time" OR "pick a time" OR "invitation to" OR "intro call") ("your application" OR "your candidacy" OR "applying for" OR "applying to" OR "for applying" OR "you applied" OR "your interest in" OR "for the position" OR "for the role" OR "hiring process" OR "recruitment process") -(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") -from:(jobalerts-noreply@linkedin.com OR indeed.com OR glassdoor.com OR wellfound.com OR angel.co OR bestjobs.eu OR ejobs.ro OR hipo.ro OR himalayas.app OR remotive.com OR remoteok.com OR weworkremotely.com OR workingnomads.com OR jobicy.com OR otta.com OR welcometothejungle.com OR arc.dev OR builtin.com OR stepstone.com OR jooble.org OR talent.com OR adzuna.com OR xing.com OR dice.com OR ziprecruiter.com OR jobgether.com OR remote.co OR flexjobs.com) -webinar -newsletter -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Interview"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='from:(greenhouse.io OR greenhouse-mail.io OR ashbyhq.com OR lever.co OR myworkday.com OR workablemail.com OR workable.com OR teamtailor.com OR teamtailor-mail.com OR smartrecruiters.com OR rippling.com OR successfactors.com OR successfactors.eu OR personio.de OR personio.com OR recruitee.com OR manatal.com OR join.com OR breezy.hr OR bamboohr.com OR jobvite.com OR icims.com OR icims.eu OR pinpointhq.com OR jazzhr.com OR applytojob.com OR comeet.co OR homerun.co OR taleo.net OR avature.net OR eightfold.ai OR dover.com OR hibob.com OR workday.com) -(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") -subject:(interview OR "next steps" OR "schedule a call" OR "book a time" OR "pick a time" OR "invitation to" OR "intro call") -subject:("coding challenge" OR assessment OR "technical test" OR "coding test" OR "take-home" OR "home assignment" OR hackerrank OR codility) -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Applied"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='subject:("thank you for applying" OR "thanks for applying" OR "your application" OR "application received" OR "we received your application" OR "application to" OR "application for" OR "candidatura" OR "aplicarea ta") -(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") -subject:(interview OR "next steps" OR "schedule a call" OR "book a time" OR "pick a time" OR "invitation to" OR "intro call") -subject:("coding challenge" OR assessment OR "technical test" OR "coding test" OR "take-home" OR "home assignment" OR hackerrank OR codility) -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Applied"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='from:(jobalerts-noreply@linkedin.com OR indeed.com OR glassdoor.com OR wellfound.com OR angel.co OR bestjobs.eu OR ejobs.ro OR hipo.ro OR himalayas.app OR remotive.com OR remoteok.com OR weworkremotely.com OR workingnomads.com OR jobicy.com OR otta.com OR welcometothejungle.com OR arc.dev OR builtin.com OR stepstone.com OR jooble.org OR talent.com OR adzuna.com OR xing.com OR dice.com OR ziprecruiter.com OR jobgether.com OR remote.co OR flexjobs.com) -"your application" -(unfortunately OR "not moving forward" OR "not be moving forward" OR "other candidates" OR "decided not to" OR "not to proceed" OR "decided to proceed with" OR "will not be progressing" OR "not been successful" OR "no longer under consideration" OR "position has been filled") -subject:(interview OR "next steps" OR "schedule a call" OR "book a time" OR "pick a time" OR "invitation to" OR "intro call") -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Job alerts"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Mail Filter</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='from:linkedin.com subject:("job alert" OR "jobs for you" OR "new jobs" OR "is hiring" OR "jobs similar") -verify -verification -"verification code" -"confirm your email" -"confirm your account" -"reset your password" -"password reset" -"one-time" -OTP'/>
+    <apps:property name='label' value="Job Hunt/Job alerts"/>
+    <apps:property name='shouldArchive' value="true"/>
+    <apps:property name='sizeOperator' value="s_sl"/>
+    <apps:property name='sizeUnit' value="s_smb"/>
+  </entry>
+</feed>

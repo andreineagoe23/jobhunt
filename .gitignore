@@ -1,0 +1,25 @@
+# runtime state and personal data: stays on this Mac
+jobs.db
+jobs.db-*
+logs/
+prep/
+applications.csv
+to_apply.csv
+queue.csv
+answers.md
+AUDIT.md
+
+# CVs and the facts behind them (cv/facts.md holds Framestore work details)
+cv/*.pdf
+cv/src/
+cv/design/
+cv/facts.md
+cv/linkedin.md
+
+# tooling
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+ui/node_modules/
+ui/dist/
