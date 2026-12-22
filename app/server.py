@@ -264,7 +264,7 @@ def cvs():
 
 @app.get("/api/cv/{name}")
 def cv_file(name: str):
-    if name not in CV_VARIANTS and name != "AndreiNeagoe-CV-UK.pdf":
+    if name not in CV_VARIANTS:
         raise HTTPException(404)
     return FileResponse(ROOT / "cv" / name, media_type="application/pdf")
 

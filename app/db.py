@@ -15,17 +15,15 @@ APP_STATUSES = ("submitted", "no_reply", "assessment", "interview", "offer", "re
 STAGE_RANK = {"assessment": 1, "interview": 2, "offer": 3}
 OUTREACH_KINDS = ("intro", "follow_up_1", "follow_up_2", "feedback")
 OUTREACH_STATUSES = ("todo", "sent", "replied", "skipped")
-CV_VARIANTS = {  # file in cv/ -> when to use it
-    "AndreiNeagoe-CV-EU.pdf": "general (the original CV)",
-    "AndreiNeagoe-CV-Backend.pdf": "Python back-end, APIs, AWS, data/infra roles",
-    "AndreiNeagoe-CV-Fullstack.pdf": "full-stack, React, TypeScript, front-end, mobile roles",
-    "AndreiNeagoe-CV-AI.pdf": "AI, LLM, ML-application roles",
+CV_VARIANTS = {  # file in cv/ -> when to use it. Two CVs only (Andrei, 22 Dec 2026); old ones are in cv/archive/
+    "AndreiNeagoe-CV-EU.pdf": "every company except UK ones: Romania, the EU and remote-worldwide",
+    "AndreiNeagoe-CV-UK.pdf": "UK companies (+44 number, UK right to work)",
 }
 
 DEFAULT_SETTINGS = {
     "run_time": "08:00",
     "run_times": "08:00,16:00",
-    "cv_variants": "0",  # 1 once Andrei approved cv/AndreiNeagoe-CV-{Backend,Fullstack,AI}.pdf
+    "cv_variants": "0",  # unused since 22 Dec 2026: only the EU and UK CVs remain
     "outreach_daily_cap": "5",
     "weekly_report_sent": "",
     "linkedin_daily_cap": "5",

@@ -46,9 +46,7 @@ def counts(con):
 
 
 def allowed_cvs(con):
-    if setting(con, "cv_variants") == "1":
-        return list(CV_VARIANTS) + ["AndreiNeagoe-CV-UK.pdf"]
-    return ["AndreiNeagoe-CV-EU.pdf", "AndreiNeagoe-CV-UK.pdf"]
+    return list(CV_VARIANTS)
 
 
 def outreach_room(con):

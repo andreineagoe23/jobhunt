@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the CV variants in cv/ from one set of facts, in the look of the Claude Design CV.
 
-Every variant uses the same true facts as AndreiNeagoe-CV-EU.pdf, only reordered and re-focused for a kind of role.
-Edit FACTS or VARIANTS here, then run:  python3 app/cv_build.py
-The apply run may use the variants only once Andrei sets cv_variants=1 (Settings page or `jobsctl setting cv_variants 1`).
+Two CVs: AndreiNeagoe-CV-EU.pdf (Romania and the rest of Europe) and AndreiNeagoe-CV-UK.pdf (UK companies).
+The FS, GZ and SKILLS bullet libraries stay here for a one-off CV tailored to a job, made only when Andrei asks.
+Edit BASE, VARIANTS or TRAINING here, then run:  python3 app/cv_build.py
 """
 import html
 import subprocess
@@ -31,6 +31,8 @@ FS = {
                 "markers on the timeline, and frame grabs uploaded straight to S3 through presigned URLs.",
     "framecast": "Sole developer on Framecast, the studio's WebRTC video review app: shipped six releases, including automatic "
                  "reconnection, HD screen sharing (it was capped at 480×200) and live multi-user cursors.",
+    "framecast2": "Sole developer on Framecast, the studio's WebRTC video review app: shipped six releases, including automatic "
+                  "reconnection after dropped sessions and HD screen sharing (it was capped at 480×200).",
     "sentry": "Made errors visible again in Sentry: Framecast was reporting every handled error as a crash (206,000 events from "
               "481 users), and 96% of the front-web project's events were being dropped. Fixed both at the source.",
     "incident": "Traced a 32-hour studio-wide Framecast slowdown to a hidden 1,020-connection limit on the Janus media server. "
@@ -58,6 +60,9 @@ GZ = {
           "at 0.94 recall@5 on a 52-query test set.",
     "stack_i": "Built a pnpm monorepo: Django REST API on PostgreSQL 17 (pgvector) with Redis and Celery workers, a React web "
                "app and an Expo React Native app live on iOS and Android, sharing one TypeScript core. Over 1,000 commits.",
+    "ai_short": "Built an AI tutor on the OpenAI API with tool calling, voice and vision. Its hybrid RAG (pgvector plus Postgres "
+                "full-text) cut search time from 58 ms to 5 ms at 0.94 recall@5 on a 52-query test set.",
+    "cost_short": "Paid plans through RevenueCat and Stripe; AI cost capped by per-plan quotas and per-user token budgets.",
     "deploy": "Deploys and runs it on Railway, Vercel and Cloudinary, with Sentry monitoring, exact-pinned dependencies, and "
               "pip-audit and pnpm audit in CI.",
     "cost": "Handles paid plans through RevenueCat and Stripe, and caps AI cost with per-plan daily quotas and a Redis per-user "
@@ -80,105 +85,41 @@ SKILLS = {
     "spoken": ("Languages spoken", "English (proficient), Romanian (native)"),
 }
 
-VARIANTS = {
-    "AndreiNeagoe-CV-Infrastructure.pdf": dict(
-        page="Infrastructure", headline="Software Engineer (Linux, Databases, Infrastructure)",
-        summary="Software engineer from Framestore's Production Tools team, keeping a VFX studio's internal and client-facing "
-                "services running and secure: Linux and Docker migrations, Elasticsearch and Logstash log lifecycle, RabbitMQ, "
-                "Nginx and databases, with monitoring, audit logging and incident work. Also builds and runs Garzoni, a Django "
-                "and PostgreSQL product live on web, iOS and Android.",
-        skills=["infra", "db", "msg", "mon",
-                ("cloud", "AWS (Lambda, Step Functions, API Gateway, S3, CloudFront, WAF)"),
-                "code", "spoken"],
-        fs_end="Dec 2026", contact_drop=["Remote or hybrid"],
-        framestore=["migrate", "elk", "observe", "incident", "rabbit_ops", "proxy", "stats"],
-        garzoni=["stack_i", "deploy", "ai", "cost"], projects_first=False, merge_intern=True, no_brixton=True),
-    "AndreiNeagoe-CV-Backend.pdf": dict(
-        page="Backend", headline="Software Engineer (Python, AWS, Back-end)",
-        summary="Back-end software engineer with 1.5 years at Framestore and 290+ tickets delivered across a dozen internal "
-                "services: a serverless AWS back-end for client-facing media sharing, Terraform-managed security for public "
-                "endpoints, and RabbitMQ messaging between apps. Also built and runs Garzoni, a Django product live on web, "
-                "iOS and Android.",
-        skills=[("lang", "Python, SQL, TypeScript, JavaScript"), "back", "cloud", "data", "front", "ai", "spoken"],
-        framestore=["links", "speed", "stats", "incident", "rabbit"],
-        garzoni=["stack", "ops", "ai"], projects_first=False),
-    "AndreiNeagoe-CV-Fullstack.pdf": dict(
-        page="Full-stack", headline="Software Engineer (React, TypeScript, Python)",
-        summary="Full-stack software engineer with 1.5 years at Framestore shipping Python and React apps: sole developer on "
-                "the studio's WebRTC video review app and builder of the client-facing review page and its AWS back-end. "
-                "Built Garzoni end to end: React web, React Native iOS/Android and a Django API sharing one TypeScript core.",
-        skills=[("lang", "TypeScript, JavaScript, Python, SQL"), "front", "back", "cloud", "data", "ai", "spoken"],
-        framestore=["framecast", "feedback", "links", "speed", "incident"],
-        garzoni=["stack", "ai", "ops"], projects_first=False),
-    "AndreiNeagoe-CV-AI.pdf": dict(
-        page="AI", headline="Software Engineer (Python, LLM applications)",
-        summary="Python software engineer building LLM-powered products. Built and runs Garzoni: an AI tutor with OpenAI "
-                "tool calling over each learner's data, hybrid pgvector retrieval (5 ms searches) in production, voice and "
-                "vision, and per-user token budgets to control cost. 1.5 years at Framestore building Python back-ends on AWS and real-time React apps.",
-        skills=[("ai", "OpenAI API (tool calling, embeddings, speech, vision), Claude API, RAG (pgvector, hybrid search, retrieval evals), Pytest, Jest, Sentry"), "lang",
-                "back", "cloud", "data", "front", "spoken"],
-        framestore=["links", "speed", "framecast", "stats"],
-        garzoni=["ai", "ops", "stack"], projects_first=True),
-}
+# Two CVs only (Andrei, 22 Dec 2026): EU (Romania and the rest of Europe) and UK. Same content, different contact line.
+# Framestore is one entry with the internship as a bullet; Brixton Radio is gone; the room goes to training and certificates.
+# A CV tailored to one job is made only when Andrei asks for it.
+LINKS = [("LinkedIn", "https://www.linkedin.com/in/andrei-neagoe-29a937256/"), ("GitHub", "https://github.com/andreineagoe23"),
+         ("Portfolio", "https://neagoeandrei.com")]
+EMAIL = ("neagoeandrei23@gmail.com", "mailto:neagoeandrei23@gmail.com")
 
-# Romanian copy of the Infrastructure CV (SRI and other Romanian employers). Same facts, translated.
-VARIANTS["AndreiNeagoe-CV-Infrastructura-RO.pdf"] = dict(
-    VARIANTS["AndreiNeagoe-CV-Infrastructure.pdf"], page="Infrastructura RO", lang="ro",
-    headline="Inginer software (Linux, baze de date, infrastructură)",
-    contact=[("+40 768 417 819", ""), ("neagoeandrei23@gmail.com", "mailto:neagoeandrei23@gmail.com"), ("Timișoara, România", ""),
-             ("LinkedIn", "https://www.linkedin.com/in/andrei-neagoe-29a937256/"), ("GitHub", "https://github.com/andreineagoe23"),
-             ("Portofoliu", "https://neagoeandrei.com")],
-    fs_end="dec. 2026",
-    t={"summary": "Profil", "skills": "Competențe", "experience": "Experiență profesională", "projects": "Proiecte",
-       "education": "Educație", "fs_dates": "iul. 2025 – {end}",
-       "gz_org": "Produs independent: aplicație de educație financiară cu AI", "gz_dates": "oct. 2024 – prezent",
-       "degree": "Licență (BSc Hons) în Informatică, 2:1",
-       "edu_note": "Program acreditat BCS. Cursuri de inginerie software, baze de date, dezvoltare web și rețele neuronale."},
-    summary="Inginer software din echipa Production Tools a Framestore, unde am menținut funcționale și securizate serviciile "
-            "interne și pentru clienți ale unui studio de efecte vizuale: migrări Linux și Docker, ciclul de viață al logurilor "
-            "în Elasticsearch și Logstash, RabbitMQ, Nginx și baze de date, cu monitorizare, jurnale de audit și gestionarea "
-            "incidentelor. Am construit și administrez Garzoni, un produs Django și PostgreSQL disponibil pe web, iOS și Android.",
-    skill_rows=[
-        ("Infrastructură", "Linux (EL9, CentOS), Docker, Nginx, Ansible, Terraform, GitLab CI, GitHub Actions"),
-        ("Baze de date și loguri", "SQL, PostgreSQL, MongoDB, DynamoDB, Redis, Memcached, Elasticsearch, Logstash"),
-        ("Mesagerie și procesare în fundal", "RabbitMQ, Celery"),
-        ("Monitorizare și securitate", "AWS X-Ray, alarme, dashboard-uri, Sentry, logare structurată, jurnale de audit, AWS WAF"),
-        ("Cloud și DevOps", "AWS (Lambda, Step Functions, API Gateway, S3, CloudFront, WAF)"),
-        ("Programare și media", "Python, SQL, TypeScript, JavaScript, WebRTC (server media Janus)"),
-        ("Limbi străine", "engleză (avansat, C1), română (nativ)")],
-    fs_bullets=[
-        "Am migrat servicii vechi de pe CentOS 7 și Python 2 pe EL9 și Python 3, în containere Docker cu healthcheck-uri, și am "
-        "dus Filestore printr-o unificare într-un monorepo, migrarea în producție și instalarea într-o nouă zonă de rețea securizată.",
-        "Am definit politici de ciclu de viață pentru indexurile Elasticsearch (hot, warm, cold, delete) în pipeline-urile Logstash "
-        "ale celor 5 produse și am redus nivelul hot, pentru costuri mai mici.",
-        "Am stabilit standardul de monitorizare pentru 5 funcții AWS Lambda din producție: loguri structurate, X-Ray, alarme "
-        "și dashboard-uri pe fiecare mediu; am corectat loguri care stocau nume de clienți fără retenție.",
-        "Am identificat cauza unei încetiniri de 32 de ore a aplicației Framecast, la nivelul întregului studio: o limită ascunsă "
-        "de 1.020 de conexiuni pe serverul media Janus. Ridicarea ei la 4.080 a rezolvat incidentul.",
-        "Am administrat și securizat RabbitMQ Events Bus: utilizatori de broker per serviciu și token-uri hash-uite în locul "
-        "autentificării HTTP blocante, un job de curățare reparat (13,9 milioane de documente MongoDB învechite) și MongoDB "
-        "închis, care asculta pe toate interfețele.",
-        "Am construit un gateway Nginx read-only, aprobat de comitetul de securitate, pentru API-ul Jira din rețeaua VFX "
-        "securizată: căi permise explicit, audit cu token-uri mascate, limitare de rată, instalat cu Ansible.",
-        "Am securizat API-ul public: am retras un endpoint de statistici care expunea fără autentificare token-uri și IP-uri "
-        "ale clienților și am adăugat o regulă WAF allow-list împotriva traficului de scanare.",
-        "Am intrat printr-un internship de vară: am construit cursoare live pentru mai mulți utilizatori și adnotare în timp real "
-        "pentru Framecast prin WebRTC (Janus DataChannels), lansate în producție, apoi am rămas ca Associate Software Developer."],
-    gz_bullets=[
-        "Am construit un monorepo pnpm: API Django REST pe PostgreSQL 17 (pgvector), Redis și Celery, aplicație web React și "
-        "aplicație React Native live pe iOS și Android. Peste 1.000 de commit-uri.",
-        "Îl instalez și îl administrez pe Railway, Vercel și Cloudinary, cu monitorizare Sentry, dependențe fixate la versiune "
-        "exactă și pip-audit și pnpm audit în CI.",
-        "Am construit un tutor AI pe API-ul OpenAI, cu tool calling pe progresul și lecțiile fiecărui utilizator, voce și "
-        "viziune. Căutarea hibridă RAG din producție (pgvector HNSW plus full-text Postgres, combinate cu RRF) a redus timpul "
-        "de căutare de la 58 ms la 5 ms, cu recall@5 de 0,94 pe un set de test de 52 de întrebări.",
-        "Gestionez abonamentele plătite prin RevenueCat și Stripe și limitez costul AI cu cote zilnice pe plan și un buget de "
-        "token-uri per utilizator în Redis."],
+BASE = dict(
+    headline="Software Engineer (Python, React, AWS)",
+    summary="Software engineer working across Python, React and AWS. At Framestore I built the serverless back-end and "
+            "React review page of the studio's client media sharing service and was sole developer on its WebRTC video "
+            "review app. I also build and run Garzoni, an AI learning product live on web, iOS and Android.",
+    skills=[("lang", "Python, TypeScript, JavaScript, SQL"), "back", "front", "data",
+            ("cloud", "AWS (Lambda, Step Functions, API Gateway, S3, CloudFront, WAF), Terraform, Docker, GitLab CI"),
+            ("ai", "OpenAI API (tool calling, embeddings, voice), Claude API, Claude Code, RAG, Pytest, Jest, Sentry"), "spoken"],
+    fs_end="Dec 2026",
+    framestore=["links", "speed", "feedback", "framecast2", "incident", "rabbit", "stats"],
+    garzoni=["stack_i", "ai_short", "cost_short"],
 )
 
+VARIANTS = {
+    "AndreiNeagoe-CV-EU.pdf": dict(BASE, page="EU", contact=[
+        ("+40 768 417 819", ""), EMAIL, ("Timișoara, Romania", ""), ("EU right to work", "")] + LINKS),
+    "AndreiNeagoe-CV-UK.pdf": dict(BASE, page="UK", contact=[
+        ("+44 7543 519824", ""), EMAIL, ("Remote from Romania", ""), ("UK right to work, no sponsorship", "")] + LINKS),
+}
 
-INTERN = ("Built real-time multi-user cursors and live annotation for Framecast over WebRTC (Janus DataChannels), shipped to "
-          "production, plus a one-click control for clearing a room.")
+# Training and certificates, from Andrei's original CV and the certificate in Downloads. Newest first.
+TRAINING = [
+    ("Generative AI: From Prompts to Partnership", "LinkedIn Learning", "Oct 2026", "certificate"),
+    ("ML at Framestore", "Framestore", "", "four-day programme on model building, MLOps, diffusion models and LLMs"),
+    ("Web Development Group", "Framestore", "", "30+ sessions on React, Django, FastAPI, Docker, GitLab CI and ELK"),
+    ("Graduate Engineering Engagement Programme", "Royal Academy of Engineering", "Nov 2023 – Jun 2024", ""),
+]
+
 
 INTERN_MERGED = ("Joined through a summer internship: built real-time multi-user cursors and live annotation "
                  "for Framecast over WebRTC (Janus DataChannels), shipped to production, then stayed on as Associate Software Developer.")
@@ -214,33 +155,32 @@ def job(title, org, url, when, bullets, first=False):
 EN = {"summary": "Summary", "skills": "Skills", "experience": "Experience", "projects": "Projects", "education": "Education",
       "fs_dates": "Jul 2025 – {end}", "gz_org": "Independent product: AI-powered financial learning app", "gz_dates": "Oct 2024 – Present",
       "degree": "BSc (Hons) Computer Science, 2:1",
-      "edu_note": "BCS-accredited. Coursework in software engineering, databases, web development and neural networks."}
+      "edu_note": "BCS-accredited. Coursework in software engineering, databases, web development and neural networks.",
+      "training": "Training and certificates"}
+
+
+def entry(title, org, when, note, first=False):
+    """A training or certificate line: title | org, a short note, date on the right. One line each."""
+    return (f'<div style="{ROW.format(m="5px" if first else "2px")}"><div style="font-size:9.5pt;color:#2a3037">'
+            f'<span style="font-weight:700;color:#0f1216">{e(title)}</span> <span style="color:#3d444c">| {e(org)}</span>'
+            + (f'<span style="color:#5a626b">, {e(note)}</span>' if note else "") + '</div>'
+            f'<div style="font-size:8.8pt;color:#5a626b;white-space:nowrap">{e(when)}</div></div>')
 
 
 def sheet(v):
     """The CV itself: one A4 sheet, inline styles only."""
     contact = SEP.join(
         f'<a href="{u}" style="{"color:#3d444c" if u.startswith("mailto") else "border-bottom:1px solid rgba(29,83,48,0.35)"}">{e(t)}</a>'
-        if u else f"<span>{e(t)}</span>" for t, u in v.get("contact", CONTACT) if t not in v.get("contact_drop", []))
+        if u else f"<span>{e(t)}</span>" for t, u in v["contact"])
     t = dict(EN, **v.get("t", {}))  # section headings and fixed lines; a translated variant overrides them
-    skills = []
-    rows_ = v.get("skill_rows") or [(SKILLS[k][0], o or SKILLS[k][1]) for k, o in
-                                    ((x if isinstance(x, tuple) else (x, None)) for x in v["skills"])]
-    for label, text in rows_:
-        skills.append(f'<p style="margin:0;text-wrap:pretty"><span style="font-weight:700;color:{GREEN}">{e(label)}:</span> {e(text)}</p>')
-    if v.get("merge_intern"):  # one Framestore entry, the internship folded in
-        framestore = job("Associate Software Developer", "Framestore", "https://www.framestore.com",
-                         t["fs_dates"].format(end=v.get("fs_end", "Present")),
-                         v.get("fs_bullets") or [FS[k] for k in v["framestore"]] + [INTERN_MERGED], first=True)
-    else:
-        framestore = (job("Associate Software Developer", "Framestore", "https://www.framestore.com", f"Sep 2025 – {v.get('fs_end', 'Present')}",
-                          [FS[k] for k in v["framestore"]], first=True)
-                      + job("Software Developer (Internship)", "Framestore", "https://www.framestore.com", "Jul 2025 – Aug 2025", [INTERN]))
-    experience = (h2(t["experience"]) + framestore + ("" if v.get("no_brixton") else job("Data Automation", "Brixton Radio", "", "Sep 2024 – Nov 2024",
-              ["Built a Python and GraphQL pipeline that collected 10,000+ event and promoter records, replacing brittle browser scrapers.",
-               "Led three developers automating social media statistics into Google Sheets, improving reporting efficiency by 40%."])))
-    projects = (h2(t["projects"]) + job("Garzoni", t["gz_org"], "https://garzoni.app",
-                                        t["gz_dates"], v.get("gz_bullets") or [GZ[k] for k in v["garzoni"]], first=True))
+    skills = "".join(
+        f'<p style="margin:0;text-wrap:pretty"><span style="font-weight:700;color:{GREEN}">{e(SKILLS[k][0])}:</span> {e(o or SKILLS[k][1])}</p>'
+        for k, o in ((x if isinstance(x, tuple) else (x, None)) for x in v["skills"]))
+    # one Framestore entry, the internship folded in as the last bullet
+    experience = h2(t["experience"]) + job("Associate Software Developer", "Framestore", "https://www.framestore.com",
+                                          t["fs_dates"].format(end=v["fs_end"]), [FS[k] for k in v["framestore"]] + [INTERN_MERGED], first=True)
+    projects = h2(t["projects"]) + job("Garzoni", t["gz_org"], "https://garzoni.app", t["gz_dates"], [GZ[k] for k in v["garzoni"]], first=True)
+    training = h2(t["training"]) + "".join(entry(*x, first=i == 0) for i, x in enumerate(TRAINING))
     return (
         '<div style="box-sizing:border-box;padding:0.5in;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1a1d21;'
         'font-size:9.5pt;line-height:1.3;-webkit-font-smoothing:antialiased">'
@@ -251,13 +191,14 @@ def sheet(v):
         '<div style="display:flex;justify-content:center;flex-wrap:nowrap;white-space:nowrap;gap:4px 5px;font-size:8.2pt;'
         f'color:#3d444c;padding-bottom:10px;border-bottom:1.5px solid {GREEN}">{contact}</div>'
         + h2(t["summary"]) + f'<p style="margin:6px 0 0;color:#2a3037;text-wrap:pretty">{e(v["summary"])}</p>'
-        + h2(t["skills"]) + f'<div style="margin:6px 0 0;display:flex;flex-direction:column;gap:2px;color:#2a3037">{"".join(skills)}</div>'
-        + (projects + experience if v["projects_first"] else experience + projects)
+        + h2(t["skills"]) + f'<div style="margin:6px 0 0;display:flex;flex-direction:column;gap:2px;color:#2a3037">{skills}</div>'
+        + experience + projects
         + h2(t["education"])
         + f'<div style="{ROW.format(m="6px")}"><div style="font-size:10.1pt;font-weight:700;color:#0f1216">{e(t["degree"])} | '
           f'<span style="font-weight:500;color:#3d444c;white-space:nowrap"><a href="https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/computer-science/" '
           f'style="{LINK}">Queen Mary University of London</a></span></div><div style="font-size:8.8pt;color:#5a626b;white-space:nowrap">2022 – 2025</div></div>'
         + f'<p style="margin:0;color:#2a3037;text-wrap:pretty">{e(t["edu_note"])}</p>'
+        + training
         + "</div>")
 
 

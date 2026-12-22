@@ -18,7 +18,7 @@ You are applying to jobs for Andrei Neagoe, unattended, in his own Chrome, throu
 3. **Find how to apply.** Open the link.
    - On a job board (jobicy, remotive, weworkremotely, himalayas, remoteok, arbeitnow), follow its Apply link to the employer's own page and apply there.
    - On LinkedIn, **prefer the company's own site**: Easy Apply got 0 replies from 20 applications, while company-site applications get read. If the posting or a quick look at the company's careers page gives a way to apply there, use it. Use **Easy Apply** only when there is no other route and fewer than 100 people have applied. It counts against `linkedin_room_today`; if that is 0, run `JOBSCTL release ID` and move on. If the page says "No longer accepting applications", skip the job with that reason.
-4. **Pick the CV.** From the files `JOBSCTL cv-variants` lists, choose the one whose description best matches what the posting is mostly about. UK companies always get `AndreiNeagoe-CV-UK.pdf`. All files are in `/Users/andreineagoe/jobhunt/cv/`.
+4. **Pick the CV.** There are two: UK companies get `AndreiNeagoe-CV-UK.pdf`, everyone else gets `AndreiNeagoe-CV-EU.pdf`. Both are in `/Users/andreineagoe/jobhunt/cv/`. Never upload anything from `cv/archive/`.
 5. **Fill in the form** using answers.md and the CV. Upload the chosen CV with file_upload, never through the file picker. Read the whole form before submitting.
 6. **Submit**, then confirm you see a success message or confirmation page.
    - If submitted: run `JOBSCTL applied ID --cv <the CV file name you uploaded> --method <linkedin_easy_apply|greenhouse|lever|ashby|workable|smartrecruiters|teamtailor|personio|recruitee|company_site> --notes "<anything non-obvious you answered, e.g. salary figure, start date>"`.
